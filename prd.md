@@ -175,9 +175,12 @@ ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 ================================================================================
 
 ### 1. Status Arsitektur & Lingkungan Aktif
-- **Status:** Implementasi Selesai (Siap Deploy ke Google Apps Script).
-- **Target Lingkungan:** Google Apps Script Web App (`HtmlService`) + Google Sheets.
-- **Folder Projek:** `sjnet-hub/` (`code.gs`, `setup.gs`, `index.html`).
+- **Status:** Aktif & Live di Google Apps Script + Vercel Wrapper (`https://sjnet.vercel.app`).
+- **Target Lingkungan:** Google Apps Script Web App (`HtmlService`) + Google Sheets + Vercel Static Wrapper (`public/index.html`).
+- **Repositori GitHub:** `https://github.com/sukasukame/sjnet-hub` (branch `main`).
+- **Domain Produksi Vercel:** `https://sjnet.vercel.app` (Proyek Vercel: `sjnet`, tim `masdiibae`).
+- **Endpoint Apps Script (`/exec`):** `https://script.google.com/macros/s/AKfycbwQAcGO0b4XgAn6K8awOW8njjCW3BIjp4OjlvH4pP8Y9T5qxmqTu-ZiR5aR0IozXmV1/exec`
+- **Folder Projek:** `sjnet-hub/` (`code.gs`, `setup.gs`, `index.html`, `public/index.html`, `vercel.json`, `README.md`).
 
 ### 2. Skema Kolom Database Terkini
 - **`PaketInternet`:** `[0:IdPaket, 1:NamaPaket, 2:Kecepatan, 3:Harga, 4:Badge, 5:Fitur, 6:Urutan, 7:Status, 8:DiperbaruiPada]`
@@ -188,7 +191,9 @@ ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 - ID Unik Otomatis: `PKT-YYYYMM-XXX` & `VID-YYYYMM-XXX` (`MAX + 1` per bulan dengan `LockService`).
 - Autentikasi Admin: Verifikasi Username & SHA-256 salted Password Hash di `ScriptProperties`; sesi aktif disimpan via `CacheService` dengan token acak.
 - Caching Klien: In-memory cache per modul + invalidasi otomatis & Optimistic UI saat mutasi dari dashboard Admin.
+- Vercel Wrapper: `public/index.html` merender iframe fullscreen (`100dvh`) menuju `/exec` Google Apps Script dengan `Referrer-Policy: strict-origin-when-cross-origin` dan izin pemutar media YouTube.
 
 ### 4. Log Pembaruan Resmi
 - `2026-12-06`: Penyusunan PRD awal **SJnet Hub** v1.0.
 - `2026-12-06`: Implementasi penuh `setup.gs`, `code.gs`, dan `index.html` (Paket Internet Terkini + WA otomatis, Edukasi YouTube + Modal Player, dan Login & Dashboard Admin lengkap).
+- `2026-12-06`: Push repositori ke GitHub (`sukasukame/sjnet-hub`) dan deploy wrapper ke domain Vercel `https://sjnet.vercel.app`.

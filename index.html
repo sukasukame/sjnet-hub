@@ -1,0 +1,3219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SJnet Hub — Paket Internet &amp; Edukasi Klien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --wa: #059669;
+      --wa-hover: #047857;
+      --wa-soft: #ECFDF5;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --warning: #D97706;
+      --warning-soft: #FFFBEB;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14);
+      --transition: all 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #0F172A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn:focus-visible,
+    .btn:focus-visible,
+    .icon-btn:focus-visible,
+    .chip:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    .icon-btn.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 96px;
+    }
+
+    /* Preview Notice */
+    .preview-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--warning-soft);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .preview-banner.show {
+      display: flex;
+    }
+
+    /* Hero & Section Header */
+    .page-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 38px 0 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .search-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    /* Category Chips */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    .chip.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    /* Cards Grid (HP 1 col, iPad 2 col, PC 3 col) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* Paket Card */
+    .paket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .paket-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .paket-card.featured {
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+
+    .paket-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .paket-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .paket-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .paket-badge.hemat {
+      background: var(--wa-soft);
+      color: var(--wa);
+      border-color: #A7F3D0;
+    }
+
+    .paket-speed-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .paket-speed-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .paket-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .paket-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .paket-period {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .paket-features {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .paket-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .feat-icon {
+      color: var(--wa);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      line-height: 1.25;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: var(--wa);
+      color: #FFFFFF;
+      padding: 11px 16px;
+    }
+
+    .btn-wa:hover:not(:disabled) {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #B91C1C;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Video Card */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .video-thumb-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #0F172A;
+      overflow: hidden;
+    }
+
+    .video-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .video-card:hover .video-thumb {
+      transform: scale(1.03);
+    }
+
+    .video-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .video-card:hover .video-play-overlay {
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .play-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .video-card:hover .play-circle {
+      transform: scale(1.08);
+    }
+
+    .video-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .video-cat {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .video-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .video-desc {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Pagination Load More */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    /* Empty & Loading States */
+    .state-box {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .state-box h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .state-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      max-width: 420px;
+    }
+
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      height: 220px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skeleton-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.55), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 1.2s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    /* Admin Login */
+    .login-wrap {
+      max-width: 420px;
+      margin: 24px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .login-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-control {
+      padding-right: 42px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pw-toggle:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    /* Admin Dashboard */
+    .admin-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Compact 3-Column Metrics Grid (HP, iPad, PC) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .metric-label {
+      font-size: clamp(0.68rem, 2.2vw, 0.8rem);
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 4px;
+    }
+
+    .metric-value {
+      font-size: clamp(1.15rem, 4vw, 1.6rem);
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .admin-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .admin-panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* Responsive Fluid Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.75rem, 1.8vw, 0.875rem);
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 8px;
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--surface-muted);
+      vertical-align: top;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .data-table tr:hover td {
+      background: #F8FAFC;
+    }
+
+    .id-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(0.68rem, 1.6vw, 0.78rem);
+      background: var(--surface-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.aktif {
+      background: var(--wa-soft);
+      color: var(--wa);
+    }
+
+    .status-pill.nonaktif {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-thumb {
+      width: 72px;
+      height: 41px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #0F172A;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .settings-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--bg);
+    }
+
+    .settings-box h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      animation: modalIn 0.18s ease-out;
+    }
+
+    .modal-dialog.modal-video {
+      max-width: 880px;
+    }
+
+    .modal-dialog.modal-sm {
+      max-width: 400px;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .modal-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--bg);
+    }
+
+    .player-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #020617;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .player-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .yt-preview-box {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .yt-preview-box.show {
+      display: flex;
+    }
+
+    .yt-preview-box img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #0F172A;
+    }
+
+    /* Bottom Navigation (Mobile HP) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      left: 14px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      max-width: 420px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: toastIn 0.2s ease;
+    }
+
+    .toast.success {
+      background: #065F46;
+    }
+
+    .toast.error {
+      background: #991B1B;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive Breakpoints: iPad (640px+) & PC (1024px+) */
+    @media (min-width: 640px) {
+      .cards-grid,
+      .skeleton-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .toast-container {
+        left: auto;
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        align-items: flex-end;
+      }
+
+      .toast {
+        width: auto;
+        min-width: 280px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+
+      .main-container {
+        padding: 24px 24px 48px;
+      }
+
+      .brand-sub {
+        max-width: 340px;
+      }
+
+      .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid,
+      .skeleton-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandLogoBtn" role="button" tabindex="0">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <circle cx="12" cy="20" r="1"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title" id="headerHubName">SJnet Hub</h1>
+          <p class="brand-sub" id="headerHubTagline">Paket Internet Terkini &amp; Edukasi Klien</p>
+        </div>
+      </div>
+
+      <nav class="nav-desktop" aria-label="Navigasi Utama">
+        <button type="button" class="nav-btn active" data-nav="paket">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+          <span>Paket Internet</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="edukasi">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Edukasi</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="admin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="refreshBtn" title="Sinkronkan Data Terbaru" aria-label="Sinkronkan Data Terbaru">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <div id="previewBanner" class="preview-banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Mode Pratinjau Lokal terdeteksi. Deploy ke Google Apps Script untuk menghubungkan data Google Sheets secara penuh.</span>
+    </div>
+
+    <!-- PAGE 1: PAKET INTERNET TERKINI -->
+    <section id="viewPaket" class="page-view">
+      <div class="page-hero">
+        <div class="hero-top">
+          <span class="hero-eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Katalog Resmi SJnet
+          </span>
+          <h2 class="hero-title">Paket Internet Terkini</h2>
+          <p class="hero-desc">Pilih paket internet sesuai kebutuhan rumah atau usaha Anda. Klik tombol WhatsApp pada paket untuk langsung terhubung dengan tim kami.</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="searchPaketInput" class="search-input" placeholder="Cari nama paket, kecepatan (Mbps), atau fitur...">
+            <button type="button" id="clearSearchPaketBtn" class="search-clear" aria-label="Hapus pencarian">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="paketGridContainer"></div>
+      <div id="paketLoadMoreWrap" class="load-more-wrap hidden">
+        <button type="button" id="paketLoadMoreBtn" class="btn btn-secondary">Muat Paket Lainnya</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: EDUKASI VIDEO YOUTUBE -->
+    <section id="viewEdukasi" class="page-view hidden">
+      <div class="page-hero">
+        <div class="hero-top">
+          <span class="hero-eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Pusat Tutorial Klien
+          </span>
+          <h2 class="hero-title">Video Edukasi Jaringan Internet</h2>
+          <p class="hero-desc">Pelajari panduan praktis seputar WiFi, router, dan tips koneksi stabil. Klik video mana saja untuk memutar langsung di halaman ini.</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="searchVideoInput" class="search-input" placeholder="Cari judul video atau topik masalah...">
+            <button type="button" id="clearSearchVideoBtn" class="search-clear" aria-label="Hapus pencarian">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="videoCategoryBar" class="chip-bar"></div>
+      </div>
+
+      <div id="videoGridContainer"></div>
+      <div id="videoLoadMoreWrap" class="load-more-wrap hidden">
+        <button type="button" id="videoLoadMoreBtn" class="btn btn-secondary">Muat Video Lainnya</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ADMIN LOGIN & DASHBOARD -->
+    <section id="viewAdmin" class="page-view hidden">
+      <!-- Login Form -->
+      <div id="adminLoginBox" class="login-wrap">
+        <div class="login-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2 class="hero-title" style="font-size:1.22rem;margin-bottom:4px;">Login Admin SJnet Hub</h2>
+        <p class="hero-desc" style="margin-bottom:18px;font-size:0.85rem;">Masuk untuk mengelola paket internet, video edukasi YouTube, dan nomor WhatsApp layanan.</p>
+        <form id="adminLoginForm" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">Username Admin</label>
+            <input type="text" id="loginUsername" class="form-control" autocomplete="username" placeholder="Masukkan username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" class="form-control" autocomplete="current-password" placeholder="Masukkan password" required>
+              <button type="button" id="toggleLoginPwBtn" class="pw-toggle" aria-label="Lihat atau sembunyikan password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;margin-top:4px;">Masuk ke Dashboard</button>
+        </form>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="adminDashboardBox" class="hidden">
+        <div class="admin-header-card">
+          <div>
+            <h2 class="hero-title" style="font-size:1.18rem;">Dashboard Pengelola</h2>
+            <p class="hero-desc" style="font-size:0.83rem;">Login sebagai <strong id="adminUserLabel">admin</strong></p>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Keluar</span>
+          </button>
+        </div>
+
+        <!-- 3-Column Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <p class="metric-label">Paket Aktif</p>
+            <p class="metric-value" id="metricAktifPaket">0</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Video Aktif</p>
+            <p class="metric-value" id="metricAktifVideo">0</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Item Nonaktif</p>
+            <p class="metric-value" id="metricNonaktif">0</p>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="admin-subtabs" id="adminSubTabBar">
+          <button type="button" class="chip active" data-admintab="paket">Kelola Paket Internet</button>
+          <button type="button" class="chip" data-admintab="video">Kelola Video Edukasi</button>
+          <button type="button" class="chip" data-admintab="pengaturan">Pengaturan &amp; Akun</button>
+        </div>
+
+        <!-- Sub-Tab: Kelola Paket -->
+        <div id="adminTabPaket" class="admin-panel-card">
+          <div class="panel-toolbar">
+            <div class="panel-filters">
+              <div class="search-wrap" style="min-width:180px;">
+                <span class="search-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input type="text" id="adminSearchPaket" class="search-input" style="height:38px;" placeholder="Cari paket...">
+              </div>
+              <select id="adminFilterPaketStatus" class="form-control" style="width:auto;height:38px;padding:0 10px;">
+                <option value="Semua">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+            <button type="button" id="addPaketBtn" class="btn btn-primary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Tambah Paket</span>
+            </button>
+          </div>
+          <div id="adminPaketTableWrap" class="table-wrap"></div>
+          <div id="adminPaketLoadMoreWrap" class="load-more-wrap hidden">
+            <button type="button" id="adminPaketLoadMoreBtn" class="btn btn-secondary btn-sm">Muat Lebih Banyak</button>
+          </div>
+        </div>
+
+        <!-- Sub-Tab: Kelola Video -->
+        <div id="adminTabVideo" class="admin-panel-card hidden">
+          <div class="panel-toolbar">
+            <div class="panel-filters">
+              <div class="search-wrap" style="min-width:180px;">
+                <span class="search-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input type="text" id="adminSearchVideo" class="search-input" style="height:38px;" placeholder="Cari video...">
+              </div>
+              <select id="adminFilterVideoStatus" class="form-control" style="width:auto;height:38px;padding:0 10px;">
+                <option value="Semua">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+            <button type="button" id="addVideoBtn" class="btn btn-primary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Tambah Video</span>
+            </button>
+          </div>
+          <div id="adminVideoTableWrap" class="table-wrap"></div>
+          <div id="adminVideoLoadMoreWrap" class="load-more-wrap hidden">
+            <button type="button" id="adminVideoLoadMoreBtn" class="btn btn-secondary btn-sm">Muat Lebih Banyak</button>
+          </div>
+        </div>
+
+        <!-- Sub-Tab: Pengaturan & Akun -->
+        <div id="adminTabPengaturan" class="admin-panel-card hidden">
+          <div class="settings-grid">
+            <div class="settings-box">
+              <h3>Profil Portal &amp; WhatsApp Owner</h3>
+              <form id="hubSettingsForm" onsubmit="return false;">
+                <div class="form-group">
+                  <label class="form-label" for="setNamaHub">Nama Aplikasi / Hub</label>
+                  <input type="text" id="setNamaHub" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setTaglineHub">Tagline Singkat</label>
+                  <input type="text" id="setTaglineHub" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setNomorWa">Nomor WhatsApp Owner (contoh: 081234567890)</label>
+                  <input type="text" id="setNomorWa" class="form-control" placeholder="081234567890" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setPesanWa">Template Pesan WA ({paket}, {kecepatan}, {harga})</label>
+                  <textarea id="setPesanWa" class="form-control"></textarea>
+                </div>
+                <button type="submit" id="saveSettingsBtn" class="btn btn-primary">Simpan Pengaturan</button>
+              </form>
+            </div>
+
+            <div class="settings-box">
+              <h3>Keamanan Akun Admin</h3>
+              <form id="adminAccountForm" onsubmit="return false;">
+                <div class="form-group">
+                  <label class="form-label" for="accCurrentPassword">Password Saat Ini (Wajib)</label>
+                  <input type="password" id="accCurrentPassword" class="form-control" placeholder="Masukkan password saat ini" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="accNewUsername">Username Admin</label>
+                  <input type="text" id="accNewUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="accNewPassword">Password Baru (kosongkan jika tidak ganti)</label>
+                  <input type="password" id="accNewPassword" class="form-control" placeholder="Minimal 6 karakter">
+                </div>
+                <button type="submit" id="saveAccountBtn" class="btn btn-secondary">Perbarui Akun Admin</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navigasi Mobile">
+    <button type="button" class="bottom-nav-btn active" data-nav="paket">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+      <span>Paket</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="edukasi">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>Edukasi</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="admin">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: VIDEO PLAYER -->
+  <div id="videoPlayerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+    <div class="modal-dialog modal-video">
+      <div class="modal-header">
+        <h3 class="modal-title" id="playerModalTitle">Pemutar Video Edukasi</h3>
+        <button type="button" class="icon-btn" id="closePlayerModalBtn" aria-label="Tutup pemutar video">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="player-frame-wrap">
+          <iframe id="youtubePlayerIframe"
+            src=""
+            title="Pemutar Video Edukasi SJnet Hub"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <div class="player-meta">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <span id="playerCategoryBadge" class="video-cat"></span>
+            <a id="playerYoutubeFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <span>Buka di YouTube</span>
+            </a>
+          </div>
+          <h4 id="playerFullTitle" style="margin:0;font-size:1.08rem;font-weight:700;"></h4>
+          <p id="playerDescription" style="margin:0;font-size:0.88rem;color:var(--text-secondary);"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FORM PAKET -->
+  <div id="paketFormModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paketModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="paketModalTitle">Tambah Paket Internet</h3>
+        <button type="button" class="icon-btn" id="closePaketModalBtn" aria-label="Tutup form paket">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="paketForm" onsubmit="return false;">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="pktId">ID Paket (Otomatis)</label>
+            <input type="text" id="pktId" class="form-control" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pktNama">Nama Paket</label>
+            <input type="text" id="pktNama" class="form-control" placeholder="Contoh: Paket Keluarga Stabil" required>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="pktKecepatan">Kecepatan</label>
+              <input type="text" id="pktKecepatan" class="form-control" placeholder="Contoh: 20 Mbps" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pktHarga">Harga Bulanan (Rp)</label>
+              <input type="number" id="pktHarga" class="form-control" placeholder="165000" min="1000" required>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="pktBadge">Label / Badge</label>
+              <input type="text" id="pktBadge" class="form-control" list="badgeOptions" placeholder="Terlaris / Hemat">
+              <datalist id="badgeOptions">
+                <option value="Terlaris"></option>
+                <option value="Hemat"></option>
+                <option value="Populer"></option>
+                <option value="Bisnis"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pktUrutan">Urutan</label>
+              <input type="number" id="pktUrutan" class="form-control" value="1" min="1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pktStatus">Status</label>
+              <select id="pktStatus" class="form-control">
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="pktFitur">Keunggulan / Fitur (1 baris per poin)</label>
+            <textarea id="pktFitur" class="form-control" placeholder="Unlimited Tanpa FUP&#10;Cocok untuk 3-5 perangkat&#10;Support WhatsApp Fast Respon"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelPaketModalBtn" class="btn btn-secondary">Batal</button>
+          <button type="submit" id="savePaketSubmitBtn" class="btn btn-primary">Simpan Paket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FORM VIDEO -->
+  <div id="videoFormModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="videoModalTitle">Tambah Video Edukasi</h3>
+        <button type="button" class="icon-btn" id="closeVideoModalBtn" aria-label="Tutup form video">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="videoForm" onsubmit="return false;">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="vidId">ID Video (Otomatis)</label>
+            <input type="text" id="vidId" class="form-control" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="vidJudul">Judul Video</label>
+            <input type="text" id="vidJudul" class="form-control" placeholder="Contoh: Cara Ganti Password WiFi Router" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="vidUrl">Link Video YouTube</label>
+            <input type="url" id="vidUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." required>
+          </div>
+          <div id="vidPreviewBox" class="yt-preview-box">
+            <img id="vidPreviewImg" src="" alt="Preview thumbnail YouTube">
+            <div style="font-size:0.8rem;color:var(--text-secondary);">
+              <strong style="display:block;color:var(--text);">Video YouTube Terdeteksi</strong>
+              <span id="vidPreviewIdLabel"></span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 0.8fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="vidKategori">Kategori</label>
+              <input type="text" id="vidKategori" class="form-control" list="kategoriOptions" value="Setting WiFi" required>
+              <datalist id="kategoriOptions">
+                <option value="Setting WiFi"></option>
+                <option value="Troubleshooting"></option>
+                <option value="Tips Jaringan"></option>
+                <option value="Info Layanan"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vidUrutan">Urutan</label>
+              <input type="number" id="vidUrutan" class="form-control" value="1" min="1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vidStatus">Status</label>
+              <select id="vidStatus" class="form-control">
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="vidDeskripsi">Deskripsi Singkat</label>
+            <textarea id="vidDeskripsi" class="form-control" placeholder="Jelaskan ringkas manfaat video ini untuk klien..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelVideoModalBtn" class="btn btn-secondary">Batal</button>
+          <button type="submit" id="saveVideoSubmitBtn" class="btn btn-primary">Simpan Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI HAPUS -->
+  <div id="confirmDeleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmModalTitle">Konfirmasi Hapus</h3>
+        <button type="button" class="icon-btn" id="closeConfirmModalBtn" aria-label="Tutup konfirmasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmDeleteMessage" style="margin:0;font-size:0.9rem;color:var(--text-secondary);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Batal</button>
+        <button type="button" id="confirmDeleteSubmitBtn" class="btn btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var HAS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+
+      // State & Client-Side In-Memory Cache
+      var appState = {
+        activeView: 'paket',
+        activeAdminTab: 'paket',
+        sessionToken: getSavedToken(),
+        adminUsername: 'admin',
+        settings: {
+          namaHub: 'SJnet Hub',
+          taglineHub: 'Paket Internet Terkini & Edukasi Klien',
+          nomorWa: '6281234567890',
+          pesanWaDefault: 'Halo Admin SJnet, saya tertarik berlangganan {paket} ({kecepatan}) harga {harga}. Mohon info pemasangan.'
+        },
+        paketQuery: { search: '', page: 1, limit: 12 },
+        videoQuery: { search: '', category: 'Semua', page: 1, limit: 12 },
+        adminPaketQuery: { search: '', statusFilter: 'Semua', page: 1, limit: 20 },
+        adminVideoQuery: { search: '', statusFilter: 'Semua', page: 1, limit: 20 },
+        editingPaketId: '',
+        editingVideoId: '',
+        pendingDelete: null
+      };
+
+      var appCache = {
+        paketLoaded: false,
+        paketItems: [],
+        paketHasMore: false,
+        videoLoaded: false,
+        videoItems: [],
+        videoCategories: [],
+        videoHasMore: false,
+        adminOverviewLoaded: false,
+        adminMetrics: { aktifPaket: 0, aktifVideo: 0, nonaktifTotal: 0 },
+        adminPaketLoaded: false,
+        adminPaketItems: [],
+        adminPaketHasMore: false,
+        adminVideoLoaded: false,
+        adminVideoItems: [],
+        adminVideoHasMore: false
+      };
+
+      // ======================================================================
+      // SAFE STORAGE & GAS CALL WRAPPER
+      // ======================================================================
+      function getSavedToken() {
+        try {
+          return window.sessionStorage.getItem('sjnet_admin_token') || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function saveToken(token) {
+        appState.sessionToken = token || '';
+        try {
+          if (token) {
+            window.sessionStorage.setItem('sjnet_admin_token', token);
+          } else {
+            window.sessionStorage.removeItem('sjnet_admin_token');
+          }
+        } catch (err) {
+          // Abaikan jika sessionStorage dibatasi di iframe
+        }
+      }
+
+      function callGas(fnName, args, onSuccess, onFailure) {
+        if (!HAS_GAS) {
+          if (onFailure) {
+            onFailure(new Error('Aplikasi sedang dibuka di Mode Pratinjau Lokal (di luar Google Apps Script).'));
+          }
+          return;
+        }
+        var runner = google.script.run
+          .withSuccessHandler(function (res) {
+            if (onSuccess) {
+              onSuccess(res);
+            }
+          })
+          .withFailureHandler(function (err) {
+            var msg = (err && err.message) ? err.message : 'Terjadi kesalahan pada server.';
+            if (msg.indexOf('Sesi Admin') !== -1) {
+              saveToken('');
+              appCache.adminOverviewLoaded = false;
+              renderAdminAuthState();
+            }
+            if (onFailure) {
+              onFailure(new Error(msg));
+            } else {
+              showToast(msg, 'error');
+            }
+          });
+        runner[fnName].apply(runner, args || []);
+      }
+
+      // ======================================================================
+      // HELPERS: ESCAPING, FORMATTING, YOUTUBE ID, TOAST
+      // ======================================================================
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatRupiah(num) {
+        var n = parseInt(num, 10) || 0;
+        var s = String(n);
+        var formatted = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return 'Rp ' + formatted;
+      }
+
+      function extractYoutubeIdClient(url) {
+        var raw = String(url || '').trim();
+        if (!raw) {
+          return '';
+        }
+        if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) {
+          return raw;
+        }
+        var match = raw.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+        return (match && match[1]) ? match[1] : '';
+      }
+
+      function buildWhatsappLink(paket) {
+        var phone = String(appState.settings.nomorWa || '6281234567890').replace(/[^\d]/g, '');
+        var tpl = String(appState.settings.pesanWaDefault ||
+          'Halo Admin SJnet, saya tertarik berlangganan {paket} ({kecepatan}) harga {harga}. Mohon info pemasangan.');
+        var text = tpl
+          .replace(/\{paket\}/g, paket.namaPaket)
+          .replace(/\{kecepatan\}/g, paket.kecepatan)
+          .replace(/\{harga\}/g, formatRupiah(paket.harga));
+        return 'https://wa.me/' + encodeURIComponent(phone) + '?text=' + encodeURIComponent(text);
+      }
+
+      function showToast(message, type) {
+        var container = document.getElementById('toastContainer');
+        var el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        el.innerHTML = '<span>' + escapeHtml(message) + '</span>';
+        container.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) {
+            el.parentNode.removeChild(el);
+          }
+        }, 3400);
+      }
+
+      function setButtonLoading(btn, isLoading, loadingText, defaultHtml) {
+        if (!btn) {
+          return;
+        }
+        if (isLoading) {
+          if (!btn.getAttribute('data-orig-html')) {
+            btn.setAttribute('data-orig-html', btn.innerHTML);
+          }
+          btn.disabled = true;
+          btn.textContent = loadingText || 'Memproses...';
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = defaultHtml || btn.getAttribute('data-orig-html') || btn.innerHTML;
+        }
+      }
+
+      // ======================================================================
+      // NAVIGASI & CACHE ROUTING (0-DETIK PINDAH MENU)
+      // ======================================================================
+      function switchView(viewName) {
+        appState.activeView = viewName;
+
+        var viewMap = {
+          paket: document.getElementById('viewPaket'),
+          edukasi: document.getElementById('viewEdukasi'),
+          admin: document.getElementById('viewAdmin')
+        };
+
+        Object.keys(viewMap).forEach(function (k) {
+          if (k === viewName) {
+            viewMap[k].classList.remove('hidden');
+          } else {
+            viewMap[k].classList.add('hidden');
+          }
+        });
+
+        var navBtns = document.querySelectorAll('[data-nav]');
+        for (var i = 0; i < navBtns.length; i++) {
+          var btn = navBtns[i];
+          if (btn.getAttribute('data-nav') === viewName) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+
+        if (viewName === 'paket') {
+          if (appCache.paketLoaded) {
+            renderPaketCards();
+          } else {
+            loadPublicPaket(false);
+          }
+        } else if (viewName === 'edukasi') {
+          if (appCache.videoLoaded) {
+            renderVideoCategoryChips();
+            renderVideoCards();
+          } else {
+            loadPublicVideo(false);
+          }
+        } else if (viewName === 'admin') {
+          renderAdminAuthState();
+        }
+      }
+
+      function applySettingsToUi() {
+        document.getElementById('headerHubName').textContent = appState.settings.namaHub || 'SJnet Hub';
+        document.getElementById('headerHubTagline').textContent = appState.settings.taglineHub || 'Paket Internet Terkini & Edukasi Klien';
+        document.getElementById('setNamaHub').value = appState.settings.namaHub || '';
+        document.getElementById('setTaglineHub').value = appState.settings.taglineHub || '';
+        document.getElementById('setNomorWa').value = appState.settings.nomorWa || '';
+        document.getElementById('setPesanWa').value = appState.settings.pesanWaDefault || '';
+      }
+
+      // ======================================================================
+      // BOOTSTRAP & SINKRONISASI DATA
+      // ======================================================================
+      function bootstrapApp() {
+        if (!HAS_GAS) {
+          document.getElementById('previewBanner').classList.add('show');
+          renderEmptyState(
+            'paketGridContainer',
+            'Belum Terhubung ke Backend Apps Script',
+            'Deploy file code.gs, setup.gs, dan index.html di Google Apps Script untuk menampilkan data Google Sheets.'
+          );
+          return;
+        }
+
+        renderSkeleton('paketGridContainer', 3);
+        callGas('getInitialAppBootstrap', [], function (res) {
+          if (res && res.settings) {
+            appState.settings = res.settings;
+            applySettingsToUi();
+          }
+          if (res && res.paket) {
+            appCache.paketItems = res.paket.items || [];
+            appCache.paketHasMore = Boolean(res.paket.hasMore);
+            appCache.paketLoaded = true;
+            renderPaketCards();
+          }
+        }, function (err) {
+          renderEmptyState('paketGridContainer', 'Gagal Memuat Paket', err.message);
+        });
+      }
+
+      function forceRefreshActiveView() {
+        var btn = document.getElementById('refreshBtn');
+        btn.classList.add('spinning');
+        var done = function () {
+          btn.classList.remove('spinning');
+        };
+
+        if (appState.activeView === 'paket') {
+          appState.paketQuery.page = 1;
+          appCache.paketLoaded = false;
+          callGas('getHubSettings', [], function (sRes) {
+            if (sRes && sRes.settings) {
+              appState.settings = sRes.settings;
+              applySettingsToUi();
+            }
+          });
+          loadPublicPaket(false, done);
+        } else if (appState.activeView === 'edukasi') {
+          appState.videoQuery.page = 1;
+          appCache.videoLoaded = false;
+          loadPublicVideo(false, done);
+        } else {
+          if (!appState.sessionToken) {
+            done();
+            return;
+          }
+          appCache.adminOverviewLoaded = false;
+          appCache.adminPaketLoaded = false;
+          appCache.adminVideoLoaded = false;
+          loadAdminOverview(function () {
+            if (appState.activeAdminTab === 'paket') {
+              loadAdminPaket(false, done);
+            } else if (appState.activeAdminTab === 'video') {
+              loadAdminVideo(false, done);
+            } else {
+              done();
+            }
+          });
+        }
+      }
+
+      // ======================================================================
+      // HALAMAN 1: PAKET INTERNET TERKINI
+      // ======================================================================
+      function loadPublicPaket(append, onDone) {
+        if (!append) {
+          renderSkeleton('paketGridContainer', 3);
+        }
+        var payload = {
+          search: String(appState.paketQuery.search || ''),
+          statusFilter: 'Aktif',
+          page: appState.paketQuery.page,
+          limit: appState.paketQuery.limit
+        };
+        callGas('getPaketList', [payload], function (res) {
+          var items = (res && res.items) ? res.items : [];
+          if (append) {
+            appCache.paketItems = appCache.paketItems.concat(items);
+          } else {
+            appCache.paketItems = items;
+          }
+          appCache.paketHasMore = Boolean(res && res.hasMore);
+          appCache.paketLoaded = true;
+          renderPaketCards();
+          if (onDone) { onDone(); }
+        }, function (err) {
+          renderEmptyState('paketGridContainer', 'Gagal Memuat Paket', err.message);
+          if (onDone) { onDone(); }
+        });
+      }
+
+      function renderPaketCards() {
+        var container = document.getElementById('paketGridContainer');
+        var loadMoreWrap = document.getElementById('paketLoadMoreWrap');
+        var items = appCache.paketItems || [];
+
+        if (items.length === 0) {
+          loadMoreWrap.classList.add('hidden');
+          renderEmptyState(
+            'paketGridContainer',
+            'Paket Internet Tidak Ditemukan',
+            appState.paketQuery.search
+              ? 'Coba kata kunci lain atau hapus pencarian untuk melihat semua paket.'
+              : 'Belum ada paket internet aktif yang ditambahkan oleh Admin.'
+          );
+          return;
+        }
+
+        var html = '<div class="cards-grid">';
+        for (var i = 0; i < items.length; i++) {
+          var p = items[i];
+          var badgeLower = String(p.badge || '').toLowerCase();
+          var isFeatured = (badgeLower.indexOf('terlaris') !== -1 || badgeLower.indexOf('populer') !== -1);
+          var badgeClass = (badgeLower.indexOf('hemat') !== -1) ? 'paket-badge hemat' : 'paket-badge';
+          var fiturArr = String(p.fitur || '').split('|');
+          var waHref = buildWhatsappLink(p);
+
+          html += '<article class="paket-card' + (isFeatured ? ' featured' : '') + '">';
+          html += '<div>';
+          html += '<div class="paket-head">';
+          html += '<h3 class="paket-name">' + escapeHtml(p.namaPaket) + '</h3>';
+          if (p.badge) {
+            html += '<span class="' + badgeClass + '">' + escapeHtml(p.badge) + '</span>';
+          }
+          html += '</div>';
+
+          html += '<div class="paket-speed-box" style="margin-top:12px;">';
+          html += '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>';
+          html += '<span class="paket-speed-val">' + escapeHtml(p.kecepatan) + '</span>';
+          html += '</div>';
+
+          html += '<div class="paket-price-row" style="margin-top:14px;">';
+          html += '<span class="paket-price">' + escapeHtml(formatRupiah(p.harga)) + '</span>';
+          html += '<span class="paket-period">/ bulan</span>';
+          html += '</div>';
+
+          html += '<ul class="paket-features" style="margin-top:14px;">';
+          for (var f = 0; f < fiturArr.length; f++) {
+            var featText = fiturArr[f].trim();
+            if (!featText) { continue; }
+            html += '<li>';
+            html += '<span class="feat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+            html += '<span>' + escapeHtml(featText) + '</span>';
+            html += '</li>';
+          }
+          html += '</ul>';
+          html += '</div>';
+
+          html += '<a href="' + escapeHtml(waHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-wa">';
+          html += '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+          html += '<span>Daftar via WhatsApp</span>';
+          html += '</a>';
+          html += '</article>';
+        }
+        html += '</div>';
+        container.innerHTML = html;
+
+        if (appCache.paketHasMore) {
+          loadMoreWrap.classList.remove('hidden');
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
+
+      // ======================================================================
+      // HALAMAN 2: EDUKASI VIDEO YOUTUBE & MODAL PLAYER
+      // ======================================================================
+      function loadPublicVideo(append, onDone) {
+        if (!append) {
+          renderSkeleton('videoGridContainer', 3);
+        }
+        var payload = {
+          search: String(appState.videoQuery.search || ''),
+          category: String(appState.videoQuery.category || 'Semua'),
+          statusFilter: 'Aktif',
+          page: appState.videoQuery.page,
+          limit: appState.videoQuery.limit
+        };
+        callGas('getVideoList', [payload], function (res) {
+          var items = (res && res.items) ? res.items : [];
+          if (append) {
+            appCache.videoItems = appCache.videoItems.concat(items);
+          } else {
+            appCache.videoItems = items;
+          }
+          if (res && res.categories && res.categories.length > 0) {
+            appCache.videoCategories = res.categories;
+          }
+          appCache.videoHasMore = Boolean(res && res.hasMore);
+          appCache.videoLoaded = true;
+          renderVideoCategoryChips();
+          renderVideoCards();
+          if (onDone) { onDone(); }
+        }, function (err) {
+          renderEmptyState('videoGridContainer', 'Gagal Memuat Video Edukasi', err.message);
+          if (onDone) { onDone(); }
+        });
+      }
+
+      function renderVideoCategoryChips() {
+        var bar = document.getElementById('videoCategoryBar');
+        var cats = ['Semua'].concat(appCache.videoCategories || []);
+        var html = '';
+        for (var i = 0; i < cats.length; i++) {
+          var c = cats[i];
+          var isActive = (appState.videoQuery.category === c);
+          html += '<button type="button" class="chip' + (isActive ? ' active' : '') + '" data-vcat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+        }
+        bar.innerHTML = html;
+      }
+
+      function renderVideoCards() {
+        var container = document.getElementById('videoGridContainer');
+        var loadMoreWrap = document.getElementById('videoLoadMoreWrap');
+        var items = appCache.videoItems || [];
+
+        if (items.length === 0) {
+          loadMoreWrap.classList.add('hidden');
+          renderEmptyState(
+            'videoGridContainer',
+            'Video Edukasi Tidak Ditemukan',
+            (appState.videoQuery.search || appState.videoQuery.category !== 'Semua')
+              ? 'Coba pilih kategori Semua atau ubah kata kunci pencarian.'
+              : 'Belum ada video edukasi aktif yang ditambahkan oleh Admin.'
+          );
+          return;
+        }
+
+        var html = '<div class="cards-grid">';
+        for (var i = 0; i < items.length; i++) {
+          var v = items[i];
+          var thumbUrl = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.youtubeId) + '/hqdefault.jpg';
+
+          html += '<article class="video-card" data-action="play-video" data-id="' + escapeHtml(v.idVideo) + '" tabindex="0" role="button">';
+          html += '<div class="video-thumb-wrap">';
+          html += '<img class="video-thumb" src="' + escapeHtml(thumbUrl) + '" alt="' + escapeHtml(v.judulVideo) + '" loading="lazy">';
+          html += '<div class="video-play-overlay">';
+          html += '<div class="play-circle">';
+          html += '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+          html += '</div></div></div>';
+
+          html += '<div class="video-body">';
+          html += '<span class="video-cat">' + escapeHtml(v.kategori) + '</span>';
+          html += '<h3 class="video-title">' + escapeHtml(v.judulVideo) + '</h3>';
+          html += '<p class="video-desc">' + escapeHtml(v.deskripsi || 'Klik untuk menonton panduan video ini.') + '</p>';
+          html += '<div class="video-footer">';
+          html += '<span>Tonton di sini</span>';
+          html += '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>';
+          html += '</div></div>';
+          html += '</article>';
+        }
+        html += '</div>';
+        container.innerHTML = html;
+
+        if (appCache.videoHasMore) {
+          loadMoreWrap.classList.remove('hidden');
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
+
+      function openVideoPlayerById(idVideo, sourceList) {
+        var list = sourceList || appCache.videoItems || [];
+        var found = null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].idVideo === idVideo) {
+            found = list[i];
+            break;
+          }
+        }
+        if (!found) {
+          return;
+        }
+        openVideoPlayerModal(found);
+      }
+
+      function openVideoPlayerModal(video) {
+        var iframe = document.getElementById('youtubePlayerIframe');
+        var embedUrl = 'https://www.youtube.com/embed/' + encodeURIComponent(video.youtubeId) + '?rel=0&modestbranding=1&autoplay=1';
+        var watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(video.youtubeId);
+
+        iframe.src = embedUrl;
+        document.getElementById('playerModalTitle').textContent = 'Video Edukasi SJnet Hub';
+        document.getElementById('playerCategoryBadge').textContent = video.kategori || 'Edukasi';
+        document.getElementById('playerFullTitle').textContent = video.judulVideo || '';
+        document.getElementById('playerDescription').textContent = video.deskripsi || '';
+        document.getElementById('playerYoutubeFallbackLink').href = watchUrl;
+        document.getElementById('videoPlayerModal').classList.add('open');
+      }
+
+      function closeVideoPlayerModal() {
+        var modal = document.getElementById('videoPlayerModal');
+        var iframe = document.getElementById('youtubePlayerIframe');
+        iframe.src = '';
+        modal.classList.remove('open');
+      }
+
+      // ======================================================================
+      // HALAMAN 3: LOGIN & DASHBOARD ADMIN
+      // ======================================================================
+      function renderAdminAuthState() {
+        var loginBox = document.getElementById('adminLoginBox');
+        var dashBox = document.getElementById('adminDashboardBox');
+
+        if (!appState.sessionToken) {
+          loginBox.classList.remove('hidden');
+          dashBox.classList.add('hidden');
+          return;
+        }
+
+        if (!appCache.adminOverviewLoaded) {
+          callGas('verifyAdminSession', [appState.sessionToken], function (res) {
+            if (!res || !res.valid) {
+              saveToken('');
+              loginBox.classList.remove('hidden');
+              dashBox.classList.add('hidden');
+              return;
+            }
+            appState.adminUsername = res.username || 'admin';
+            loginBox.classList.add('hidden');
+            dashBox.classList.remove('hidden');
+            document.getElementById('adminUserLabel').textContent = appState.adminUsername;
+            document.getElementById('accNewUsername').value = appState.adminUsername;
+            loadAdminOverview(function () {
+              switchAdminTab(appState.activeAdminTab);
+            });
+          }, function () {
+            saveToken('');
+            loginBox.classList.remove('hidden');
+            dashBox.classList.add('hidden');
+          });
+          return;
+        }
+
+        loginBox.classList.add('hidden');
+        dashBox.classList.remove('hidden');
+        document.getElementById('adminUserLabel').textContent = appState.adminUsername;
+        switchAdminTab(appState.activeAdminTab);
+      }
+
+      function loadAdminOverview(onDone) {
+        callGas('getAdminOverview', [appState.sessionToken], function (res) {
+          if (res && res.metrics) {
+            appCache.adminMetrics = res.metrics;
+            renderAdminMetrics();
+          }
+          if (res && res.settings) {
+            appState.settings = res.settings;
+            applySettingsToUi();
+          }
+          if (res && res.username) {
+            appState.adminUsername = res.username;
+            document.getElementById('adminUserLabel').textContent = res.username;
+            document.getElementById('accNewUsername').value = res.username;
+          }
+          appCache.adminOverviewLoaded = true;
+          if (onDone) { onDone(); }
+        });
+      }
+
+      function renderAdminMetrics() {
+        document.getElementById('metricAktifPaket').textContent = String(appCache.adminMetrics.aktifPaket || 0);
+        document.getElementById('metricAktifVideo').textContent = String(appCache.adminMetrics.aktifVideo || 0);
+        document.getElementById('metricNonaktif').textContent = String(appCache.adminMetrics.nonaktifTotal || 0);
+      }
+
+      function switchAdminTab(tabName) {
+        appState.activeAdminTab = tabName;
+        var tabBtns = document.querySelectorAll('[data-admintab]');
+        for (var i = 0; i < tabBtns.length; i++) {
+          if (tabBtns[i].getAttribute('data-admintab') === tabName) {
+            tabBtns[i].classList.add('active');
+          } else {
+            tabBtns[i].classList.remove('active');
+          }
+        }
+
+        document.getElementById('adminTabPaket').classList.toggle('hidden', tabName !== 'paket');
+        document.getElementById('adminTabVideo').classList.toggle('hidden', tabName !== 'video');
+        document.getElementById('adminTabPengaturan').classList.toggle('hidden', tabName !== 'pengaturan');
+
+        if (tabName === 'paket') {
+          if (appCache.adminPaketLoaded) {
+            renderAdminPaketTable();
+          } else {
+            loadAdminPaket(false);
+          }
+        } else if (tabName === 'video') {
+          if (appCache.adminVideoLoaded) {
+            renderAdminVideoTable();
+          } else {
+            loadAdminVideo(false);
+          }
+        }
+      }
+
+      function loadAdminPaket(append, onDone) {
+        var wrap = document.getElementById('adminPaketTableWrap');
+        if (!append) {
+          wrap.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);">Memuat data paket...</div>';
+        }
+        var payload = {
+          token: appState.sessionToken,
+          search: String(appState.adminPaketQuery.search || ''),
+          statusFilter: String(appState.adminPaketQuery.statusFilter || 'Semua'),
+          page: appState.adminPaketQuery.page,
+          limit: appState.adminPaketQuery.limit
+        };
+        callGas('getPaketList', [payload], function (res) {
+          var items = (res && res.items) ? res.items : [];
+          if (append) {
+            appCache.adminPaketItems = appCache.adminPaketItems.concat(items);
+          } else {
+            appCache.adminPaketItems = items;
+          }
+          appCache.adminPaketHasMore = Boolean(res && res.hasMore);
+          appCache.adminPaketLoaded = true;
+          renderAdminPaketTable();
+          if (onDone) { onDone(); }
+        }, function (err) {
+          wrap.innerHTML = '<div style="padding:20px;text-align:center;color:var(--danger);">' + escapeHtml(err.message) + '</div>';
+          if (onDone) { onDone(); }
+        });
+      }
+
+      function renderAdminPaketTable() {
+        var wrap = document.getElementById('adminPaketTableWrap');
+        var moreWrap = document.getElementById('adminPaketLoadMoreWrap');
+        var items = appCache.adminPaketItems || [];
+
+        if (items.length === 0) {
+          moreWrap.classList.add('hidden');
+          wrap.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-muted);">Tidak ada data paket sesuai filter.</div>';
+          return;
+        }
+
+        var html = '<table class="data-table"><thead><tr>' +
+          '<th>ID &amp; Paket</th>' +
+          '<th>Kecepatan &amp; Harga</th>' +
+          '<th>Status</th>' +
+          '<th>Aksi</th>' +
+          '</tr></thead><tbody>';
+
+        for (var i = 0; i < items.length; i++) {
+          var p = items[i];
+          var isAktif = (p.status === 'Aktif');
+          html += '<tr>';
+          html += '<td>' +
+            '<span class="id-code">' + escapeHtml(p.idPaket) + '</span>' +
+            '<div style="font-weight:700;margin-top:4px;">' + escapeHtml(p.namaPaket) + '</div>' +
+            (p.badge ? '<div style="font-size:0.74rem;color:var(--primary);font-weight:600;">Badge: ' + escapeHtml(p.badge) + ' • Urutan #' + escapeHtml(p.urutan) + '</div>' : '<div style="font-size:0.74rem;color:var(--text-muted);">Urutan #' + escapeHtml(p.urutan) + '</div>') +
+            '</td>';
+          html += '<td>' +
+            '<div style="font-weight:700;color:var(--primary);">' + escapeHtml(p.kecepatan) + '</div>' +
+            '<div style="font-weight:600;">' + escapeHtml(formatRupiah(p.harga)) + '</div>' +
+            '</td>';
+          html += '<td><span class="status-pill ' + (isAktif ? 'aktif' : 'nonaktif') + '">' + escapeHtml(p.status) + '</span></td>';
+          html += '<td><div class="row-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-paket" data-id="' + escapeHtml(p.idPaket) + '">Edit</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-paket" data-id="' + escapeHtml(p.idPaket) + '">' + (isAktif ? 'Sembunyikan' : 'Aktifkan') + '</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-action="delete-paket" data-id="' + escapeHtml(p.idPaket) + '">Hapus</button>' +
+            '</div></td>';
+          html += '</tr>';
+        }
+        html += '</tbody></table>';
+        wrap.innerHTML = html;
+
+        moreWrap.classList.toggle('hidden', !appCache.adminPaketHasMore);
+      }
+
+      function loadAdminVideo(append, onDone) {
+        var wrap = document.getElementById('adminVideoTableWrap');
+        if (!append) {
+          wrap.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);">Memuat data video...</div>';
+        }
+        var payload = {
+          token: appState.sessionToken,
+          search: String(appState.adminVideoQuery.search || ''),
+          category: 'Semua',
+          statusFilter: String(appState.adminVideoQuery.statusFilter || 'Semua'),
+          page: appState.adminVideoQuery.page,
+          limit: appState.adminVideoQuery.limit
+        };
+        callGas('getVideoList', [payload], function (res) {
+          var items = (res && res.items) ? res.items : [];
+          if (append) {
+            appCache.adminVideoItems = appCache.adminVideoItems.concat(items);
+          } else {
+            appCache.adminVideoItems = items;
+          }
+          appCache.adminVideoHasMore = Boolean(res && res.hasMore);
+          appCache.adminVideoLoaded = true;
+          renderAdminVideoTable();
+          if (onDone) { onDone(); }
+        }, function (err) {
+          wrap.innerHTML = '<div style="padding:20px;text-align:center;color:var(--danger);">' + escapeHtml(err.message) + '</div>';
+          if (onDone) { onDone(); }
+        });
+      }
+
+      function renderAdminVideoTable() {
+        var wrap = document.getElementById('adminVideoTableWrap');
+        var moreWrap = document.getElementById('adminVideoLoadMoreWrap');
+        var items = appCache.adminVideoItems || [];
+
+        if (items.length === 0) {
+          moreWrap.classList.add('hidden');
+          wrap.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-muted);">Tidak ada data video sesuai filter.</div>';
+          return;
+        }
+
+        var html = '<table class="data-table"><thead><tr>' +
+          '<th>Preview</th>' +
+          '<th>ID &amp; Judul Video</th>' +
+          '<th>Status</th>' +
+          '<th>Aksi</th>' +
+          '</tr></thead><tbody>';
+
+        for (var i = 0; i < items.length; i++) {
+          var v = items[i];
+          var isAktif = (v.status === 'Aktif');
+          var thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.youtubeId) + '/mqdefault.jpg';
+
+          html += '<tr>';
+          html += '<td><img class="mini-thumb" src="' + escapeHtml(thumb) + '" alt="Thumb"></td>';
+          html += '<td>' +
+            '<span class="id-code">' + escapeHtml(v.idVideo) + '</span> ' +
+            '<span class="video-cat" style="margin-left:4px;">' + escapeHtml(v.kategori) + '</span>' +
+            '<div style="font-weight:700;margin-top:4px;">' + escapeHtml(v.judulVideo) + '</div>' +
+            '<div style="font-size:0.74rem;color:var(--text-muted);">YT ID: ' + escapeHtml(v.youtubeId) + ' • Urutan #' + escapeHtml(v.urutan) + '</div>' +
+            '</td>';
+          html += '<td><span class="status-pill ' + (isAktif ? 'aktif' : 'nonaktif') + '">' + escapeHtml(v.status) + '</span></td>';
+          html += '<td><div class="row-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="preview-video" data-id="' + escapeHtml(v.idVideo) + '">Putar</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-video" data-id="' + escapeHtml(v.idVideo) + '">Edit</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-video" data-id="' + escapeHtml(v.idVideo) + '">' + (isAktif ? 'Sembunyikan' : 'Aktifkan') + '</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-action="delete-video" data-id="' + escapeHtml(v.idVideo) + '">Hapus</button>' +
+            '</div></td>';
+          html += '</tr>';
+        }
+        html += '</tbody></table>';
+        wrap.innerHTML = html;
+
+        moreWrap.classList.toggle('hidden', !appCache.adminVideoHasMore);
+      }
+
+      // ======================================================================
+      // ADMIN MODALS: PAKET, VIDEO, KONFIRMASI HAPUS
+      // ======================================================================
+      function openPaketModal(editItem) {
+        var modal = document.getElementById('paketFormModal');
+        var titleEl = document.getElementById('paketModalTitle');
+        var idInput = document.getElementById('pktId');
+
+        if (editItem) {
+          appState.editingPaketId = editItem.idPaket;
+          titleEl.textContent = 'Edit Paket Internet';
+          idInput.value = editItem.idPaket;
+          document.getElementById('pktNama').value = editItem.namaPaket || '';
+          document.getElementById('pktKecepatan').value = editItem.kecepatan || '';
+          document.getElementById('pktHarga').value = editItem.harga || '';
+          document.getElementById('pktBadge').value = editItem.badge || '';
+          document.getElementById('pktUrutan').value = editItem.urutan || 1;
+          document.getElementById('pktStatus').value = editItem.status || 'Aktif';
+          document.getElementById('pktFitur').value = String(editItem.fitur || '').split('|').join('\n');
+          modal.classList.add('open');
+        } else {
+          appState.editingPaketId = '';
+          titleEl.textContent = 'Tambah Paket Internet';
+          idInput.value = 'Menghasilkan ID...';
+          document.getElementById('paketForm').reset();
+          document.getElementById('pktUrutan').value = (appCache.adminPaketItems.length + 1);
+          document.getElementById('pktStatus').value = 'Aktif';
+          modal.classList.add('open');
+
+          callGas('getNextIdPreview', [appState.sessionToken, 'paket'], function (res) {
+            if (!appState.editingPaketId && res && res.nextId) {
+              idInput.value = res.nextId;
+            }
+          });
+        }
+      }
+
+      function closePaketModal() {
+        document.getElementById('paketFormModal').classList.remove('open');
+      }
+
+      function updateVideoUrlPreview() {
+        var urlVal = document.getElementById('vidUrl').value;
+        var ytId = extractYoutubeIdClient(urlVal);
+        var box = document.getElementById('vidPreviewBox');
+        if (ytId) {
+          document.getElementById('vidPreviewImg').src = 'https://i.ytimg.com/vi/' + encodeURIComponent(ytId) + '/mqdefault.jpg';
+          document.getElementById('vidPreviewIdLabel').textContent = 'ID Video: ' + ytId;
+          box.classList.add('show');
+        } else {
+          box.classList.remove('show');
+        }
+      }
+
+      function openVideoModal(editItem) {
+        var modal = document.getElementById('videoFormModal');
+        var titleEl = document.getElementById('videoModalTitle');
+        var idInput = document.getElementById('vidId');
+
+        if (editItem) {
+          appState.editingVideoId = editItem.idVideo;
+          titleEl.textContent = 'Edit Video Edukasi';
+          idInput.value = editItem.idVideo;
+          document.getElementById('vidJudul').value = editItem.judulVideo || '';
+          document.getElementById('vidUrl').value = editItem.urlYoutube || '';
+          document.getElementById('vidKategori').value = editItem.kategori || 'Setting WiFi';
+          document.getElementById('vidUrutan').value = editItem.urutan || 1;
+          document.getElementById('vidStatus').value = editItem.status || 'Aktif';
+          document.getElementById('vidDeskripsi').value = editItem.deskripsi || '';
+          updateVideoUrlPreview();
+          modal.classList.add('open');
+        } else {
+          appState.editingVideoId = '';
+          titleEl.textContent = 'Tambah Video Edukasi';
+          idInput.value = 'Menghasilkan ID...';
+          document.getElementById('videoForm').reset();
+          document.getElementById('vidKategori').value = 'Setting WiFi';
+          document.getElementById('vidUrutan').value = (appCache.adminVideoItems.length + 1);
+          document.getElementById('vidStatus').value = 'Aktif';
+          document.getElementById('vidPreviewBox').classList.remove('show');
+          modal.classList.add('open');
+
+          callGas('getNextIdPreview', [appState.sessionToken, 'video'], function (res) {
+            if (!appState.editingVideoId && res && res.nextId) {
+              idInput.value = res.nextId;
+            }
+          });
+        }
+      }
+
+      function closeVideoModal() {
+        document.getElementById('videoFormModal').classList.remove('open');
+      }
+
+      function openConfirmDelete(entityType, id, labelName) {
+        appState.pendingDelete = { entityType: entityType, id: id };
+        document.getElementById('confirmDeleteMessage').textContent =
+          'Yakin ingin menghapus "' + labelName + '" (' + id + ')? Tindakan ini tidak dapat dibatalkan.';
+        document.getElementById('confirmDeleteModal').classList.add('open');
+      }
+
+      function closeConfirmDelete() {
+        appState.pendingDelete = null;
+        document.getElementById('confirmDeleteModal').classList.remove('open');
+      }
+
+      // ======================================================================
+      // OPTIMISTIC UI & CACHE INVALIDATION HELPERS
+      // ======================================================================
+      function recalculateAdminMetricsFromCache() {
+        var aktifP = 0;
+        var nonP = 0;
+        for (var i = 0; i < appCache.adminPaketItems.length; i++) {
+          if (appCache.adminPaketItems[i].status === 'Aktif') { aktifP++; } else { nonP++; }
+        }
+        var aktifV = 0;
+        var nonV = 0;
+        for (var j = 0; j < appCache.adminVideoItems.length; j++) {
+          if (appCache.adminVideoItems[j].status === 'Aktif') { aktifV++; } else { nonV++; }
+        }
+        if (appCache.adminPaketLoaded) {
+          appCache.adminMetrics.aktifPaket = aktifP;
+        }
+        if (appCache.adminVideoLoaded) {
+          appCache.adminMetrics.aktifVideo = aktifV;
+        }
+        if (appCache.adminPaketLoaded && appCache.adminVideoLoaded) {
+          appCache.adminMetrics.nonaktifTotal = nonP + nonV;
+        }
+        renderAdminMetrics();
+      }
+
+      function invalidatePublicCache(target) {
+        if (target === 'paket' || target === 'all') {
+          appCache.paketLoaded = false;
+          appState.paketQuery.page = 1;
+        }
+        if (target === 'video' || target === 'all') {
+          appCache.videoLoaded = false;
+          appState.videoQuery.page = 1;
+        }
+      }
+
+      function findItemById(list, keyName, idVal) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i][keyName] === idVal) {
+            return list[i];
+          }
+        }
+        return null;
+      }
+
+      // ======================================================================
+      // RENDER SKELETON & EMPTY STATES
+      // ======================================================================
+      function renderSkeleton(containerId, count) {
+        var el = document.getElementById(containerId);
+        var html = '<div class="skeleton-grid">';
+        for (var i = 0; i < count; i++) {
+          html += '<div class="skeleton-card"></div>';
+        }
+        html += '</div>';
+        el.innerHTML = html;
+      }
+
+      function renderEmptyState(containerId, title, desc) {
+        var el = document.getElementById(containerId);
+        el.innerHTML = '<div class="state-box">' +
+          '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>' +
+          '<h3>' + escapeHtml(title) + '</h3>' +
+          '<p>' + escapeHtml(desc) + '</p>' +
+          '</div>';
+      }
+
+      // ======================================================================
+      // EVENT LISTENERS (DEBOUNCE SEARCH, DELEGATION, FORMS)
+      // ======================================================================
+      function initEventListeners() {
+        // Navigation buttons (desktop + mobile bottom bar)
+        document.addEventListener('click', function (e) {
+          var navBtn = e.target.closest('[data-nav]');
+          if (navBtn) {
+            switchView(navBtn.getAttribute('data-nav'));
+            return;
+          }
+
+          // Video card click -> open player
+          var playCard = e.target.closest('[data-action="play-video"]');
+          if (playCard) {
+            openVideoPlayerById(playCard.getAttribute('data-id'), appCache.videoItems);
+            return;
+          }
+
+          // Video category chip click
+          var vCatBtn = e.target.closest('[data-vcat]');
+          if (vCatBtn) {
+            appState.videoQuery.category = vCatBtn.getAttribute('data-vcat');
+            appState.videoQuery.page = 1;
+            renderVideoCategoryChips();
+            loadPublicVideo(false);
+            return;
+          }
+
+          // Admin sub-tab click
+          var adminTabBtn = e.target.closest('[data-admintab]');
+          if (adminTabBtn) {
+            switchAdminTab(adminTabBtn.getAttribute('data-admintab'));
+            return;
+          }
+
+          // Admin table row actions (event delegation via data-action & data-id)
+          var actionBtn = e.target.closest('[data-action]');
+          if (!actionBtn) {
+            return;
+          }
+          var act = actionBtn.getAttribute('data-action');
+          var itemId = actionBtn.getAttribute('data-id');
+
+          if (act === 'edit-paket') {
+            var pEdit = findItemById(appCache.adminPaketItems, 'idPaket', itemId);
+            if (pEdit) { openPaketModal(pEdit); }
+          } else if (act === 'toggle-paket') {
+            handleTogglePaket(itemId, actionBtn);
+          } else if (act === 'delete-paket') {
+            var pDel = findItemById(appCache.adminPaketItems, 'idPaket', itemId);
+            openConfirmDelete('paket', itemId, pDel ? pDel.namaPaket : itemId);
+          } else if (act === 'preview-video') {
+            openVideoPlayerById(itemId, appCache.adminVideoItems);
+          } else if (act === 'edit-video') {
+            var vEdit = findItemById(appCache.adminVideoItems, 'idVideo', itemId);
+            if (vEdit) { openVideoModal(vEdit); }
+          } else if (act === 'toggle-video') {
+            handleToggleVideo(itemId, actionBtn);
+          } else if (act === 'delete-video') {
+            var vDel = findItemById(appCache.adminVideoItems, 'idVideo', itemId);
+            openConfirmDelete('video', itemId, vDel ? vDel.judulVideo : itemId);
+          }
+        });
+
+        // Brand click -> back to Paket view
+        document.getElementById('brandLogoBtn').addEventListener('click', function () {
+          switchView('paket');
+        });
+
+        // Refresh button
+        document.getElementById('refreshBtn').addEventListener('click', forceRefreshActiveView);
+
+        // Search Paket (Debounced backend search)
+        var searchPaketTimer = null;
+        var searchPaketInput = document.getElementById('searchPaketInput');
+        var clearPaketBtn = document.getElementById('clearSearchPaketBtn');
+        searchPaketInput.addEventListener('input', function () {
+          var val = searchPaketInput.value.trim();
+          clearPaketBtn.classList.toggle('show', val.length > 0);
+          clearTimeout(searchPaketTimer);
+          searchPaketTimer = setTimeout(function () {
+            appState.paketQuery.search = val;
+            appState.paketQuery.page = 1;
+            loadPublicPaket(false);
+          }, 320);
+        });
+        clearPaketBtn.addEventListener('click', function () {
+          searchPaketInput.value = '';
+          clearPaketBtn.classList.remove('show');
+          appState.paketQuery.search = '';
+          appState.paketQuery.page = 1;
+          loadPublicPaket(false);
+        });
+
+        // Search Video (Debounced backend search)
+        var searchVideoTimer = null;
+        var searchVideoInput = document.getElementById('searchVideoInput');
+        var clearVideoBtn = document.getElementById('clearSearchVideoBtn');
+        searchVideoInput.addEventListener('input', function () {
+          var val = searchVideoInput.value.trim();
+          clearVideoBtn.classList.toggle('show', val.length > 0);
+          clearTimeout(searchVideoTimer);
+          searchVideoTimer = setTimeout(function () {
+            appState.videoQuery.search = val;
+            appState.videoQuery.page = 1;
+            loadPublicVideo(false);
+          }, 320);
+        });
+        clearVideoBtn.addEventListener('click', function () {
+          searchVideoInput.value = '';
+          clearVideoBtn.classList.remove('show');
+          appState.videoQuery.search = '';
+          appState.videoQuery.page = 1;
+          loadPublicVideo(false);
+        });
+
+        // Pagination Load More buttons
+        document.getElementById('paketLoadMoreBtn').addEventListener('click', function () {
+          appState.paketQuery.page += 1;
+          loadPublicPaket(true);
+        });
+        document.getElementById('videoLoadMoreBtn').addEventListener('click', function () {
+          appState.videoQuery.page += 1;
+          loadPublicVideo(true);
+        });
+        document.getElementById('adminPaketLoadMoreBtn').addEventListener('click', function () {
+          appState.adminPaketQuery.page += 1;
+          loadAdminPaket(true);
+        });
+        document.getElementById('adminVideoLoadMoreBtn').addEventListener('click', function () {
+          appState.adminVideoQuery.page += 1;
+          loadAdminVideo(true);
+        });
+
+        // Admin filters
+        var adminPaketTimer = null;
+        document.getElementById('adminSearchPaket').addEventListener('input', function (e) {
+          var val = e.target.value.trim();
+          clearTimeout(adminPaketTimer);
+          adminPaketTimer = setTimeout(function () {
+            appState.adminPaketQuery.search = val;
+            appState.adminPaketQuery.page = 1;
+            loadAdminPaket(false);
+          }, 320);
+        });
+        document.getElementById('adminFilterPaketStatus').addEventListener('change', function (e) {
+          appState.adminPaketQuery.statusFilter = e.target.value;
+          appState.adminPaketQuery.page = 1;
+          loadAdminPaket(false);
+        });
+
+        var adminVideoTimer = null;
+        document.getElementById('adminSearchVideo').addEventListener('input', function (e) {
+          var val = e.target.value.trim();
+          clearTimeout(adminVideoTimer);
+          adminVideoTimer = setTimeout(function () {
+            appState.adminVideoQuery.search = val;
+            appState.adminVideoQuery.page = 1;
+            loadAdminVideo(false);
+          }, 320);
+        });
+        document.getElementById('adminFilterVideoStatus').addEventListener('change', function (e) {
+          appState.adminVideoQuery.statusFilter = e.target.value;
+          appState.adminVideoQuery.page = 1;
+          loadAdminVideo(false);
+        });
+
+        // Toggle password visibility
+        document.getElementById('toggleLoginPwBtn').addEventListener('click', function () {
+          var pwInput = document.getElementById('loginPassword');
+          pwInput.type = (pwInput.type === 'password') ? 'text' : 'password';
+        });
+
+        // Admin Login Form Submit
+        document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('loginSubmitBtn');
+          var orig = btn.innerHTML;
+          var username = String(document.getElementById('loginUsername').value || '').trim();
+          var password = String(document.getElementById('loginPassword').value || '');
+
+          setButtonLoading(btn, true, 'Memverifikasi...');
+          callGas('loginAdmin', [{ username: username, password: password }], function (res) {
+            setButtonLoading(btn, false, '', orig);
+            if (res && res.token) {
+              saveToken(res.token);
+              appState.adminUsername = res.username || username;
+              appCache.adminOverviewLoaded = false;
+              appCache.adminPaketLoaded = false;
+              appCache.adminVideoLoaded = false;
+              document.getElementById('loginPassword').value = '';
+              showToast('Login berhasil! Selamat datang di Dashboard Admin.', 'success');
+              renderAdminAuthState();
+            }
+          }, function (err) {
+            setButtonLoading(btn, false, '', orig);
+            showToast(err.message, 'error');
+          });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+          var tok = appState.sessionToken;
+          saveToken('');
+          appCache.adminOverviewLoaded = false;
+          renderAdminAuthState();
+          showToast('Anda telah keluar dari mode Admin.', 'success');
+          if (tok && HAS_GAS) {
+            callGas('logoutAdmin', [tok]);
+          }
+        });
+
+        // Add Paket / Video buttons
+        document.getElementById('addPaketBtn').addEventListener('click', function () {
+          openPaketModal(null);
+        });
+        document.getElementById('addVideoBtn').addEventListener('click', function () {
+          openVideoModal(null);
+        });
+
+        // Paket Form Submit
+        document.getElementById('paketForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('savePaketSubmitBtn');
+          var orig = btn.innerHTML;
+          var isEdit = Boolean(appState.editingPaketId);
+          var payload = {
+            isEdit: isEdit,
+            idPaket: String(document.getElementById('pktId').value || '').trim(),
+            namaPaket: String(document.getElementById('pktNama').value || '').trim(),
+            kecepatan: String(document.getElementById('pktKecepatan').value || '').trim(),
+            harga: Number(document.getElementById('pktHarga').value || 0),
+            badge: String(document.getElementById('pktBadge').value || '').trim(),
+            urutan: Number(document.getElementById('pktUrutan').value || 1),
+            status: String(document.getElementById('pktStatus').value || 'Aktif'),
+            fitur: String(document.getElementById('pktFitur').value || '')
+          };
+
+          setButtonLoading(btn, true, 'Menyimpan...');
+          callGas('savePaket', [appState.sessionToken, payload], function (res) {
+            setButtonLoading(btn, false, '', orig);
+            closePaketModal();
+            if (res && res.item) {
+              // Optimistic UI update
+              var idx = -1;
+              for (var i = 0; i < appCache.adminPaketItems.length; i++) {
+                if (appCache.adminPaketItems[i].idPaket === res.item.idPaket) {
+                  idx = i;
+                  break;
+                }
+              }
+              if (idx >= 0) {
+                appCache.adminPaketItems[idx] = res.item;
+              } else {
+                appCache.adminPaketItems.push(res.item);
+              }
+              appCache.adminPaketItems.sort(function (a, b) { return a.urutan - b.urutan; });
+              renderAdminPaketTable();
+              recalculateAdminMetricsFromCache();
+              invalidatePublicCache('paket');
+              loadAdminOverview();
+            }
+            showToast('Paket internet berhasil disimpan.', 'success');
+          }, function (err) {
+            setButtonLoading(btn, false, '', orig);
+            showToast(err.message, 'error');
+          });
+        });
+
+        // Video Form Submit & live thumbnail preview
+        document.getElementById('vidUrl').addEventListener('input', updateVideoUrlPreview);
+        document.getElementById('videoForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('saveVideoSubmitBtn');
+          var orig = btn.innerHTML;
+          var isEdit = Boolean(appState.editingVideoId);
+          var payload = {
+            isEdit: isEdit,
+            idVideo: String(document.getElementById('vidId').value || '').trim(),
+            judulVideo: String(document.getElementById('vidJudul').value || '').trim(),
+            urlYoutube: String(document.getElementById('vidUrl').value || '').trim(),
+            kategori: String(document.getElementById('vidKategori').value || 'Setting WiFi').trim(),
+            urutan: Number(document.getElementById('vidUrutan').value || 1),
+            status: String(document.getElementById('vidStatus').value || 'Aktif'),
+            deskripsi: String(document.getElementById('vidDeskripsi').value || '').trim()
+          };
+
+          setButtonLoading(btn, true, 'Menyimpan...');
+          callGas('saveVideo', [appState.sessionToken, payload], function (res) {
+            setButtonLoading(btn, false, '', orig);
+            closeVideoModal();
+            if (res && res.item) {
+              var idx = -1;
+              for (var i = 0; i < appCache.adminVideoItems.length; i++) {
+                if (appCache.adminVideoItems[i].idVideo === res.item.idVideo) {
+                  idx = i;
+                  break;
+                }
+              }
+              if (idx >= 0) {
+                appCache.adminVideoItems[idx] = res.item;
+              } else {
+                appCache.adminVideoItems.push(res.item);
+              }
+              appCache.adminVideoItems.sort(function (a, b) { return a.urutan - b.urutan; });
+              renderAdminVideoTable();
+              recalculateAdminMetricsFromCache();
+              invalidatePublicCache('video');
+              loadAdminOverview();
+            }
+            showToast('Video edukasi berhasil disimpan.', 'success');
+          }, function (err) {
+            setButtonLoading(btn, false, '', orig);
+            showToast(err.message, 'error');
+          });
+        });
+
+        // Settings Form Submit
+        document.getElementById('hubSettingsForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('saveSettingsBtn');
+          var orig = btn.innerHTML;
+          var payload = {
+            namaHub: String(document.getElementById('setNamaHub').value || '').trim(),
+            taglineHub: String(document.getElementById('setTaglineHub').value || '').trim(),
+            nomorWa: String(document.getElementById('setNomorWa').value || '').trim(),
+            pesanWaDefault: String(document.getElementById('setPesanWa').value || '').trim()
+          };
+
+          setButtonLoading(btn, true, 'Menyimpan...');
+          callGas('saveHubSettings', [appState.sessionToken, payload], function (res) {
+            setButtonLoading(btn, false, '', orig);
+            if (res && res.settings) {
+              appState.settings = res.settings;
+              applySettingsToUi();
+              invalidatePublicCache('paket');
+            }
+            showToast('Pengaturan Hub & Nomor WhatsApp berhasil diperbarui.', 'success');
+          }, function (err) {
+            setButtonLoading(btn, false, '', orig);
+            showToast(err.message, 'error');
+          });
+        });
+
+        // Admin Account Form Submit
+        document.getElementById('adminAccountForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('saveAccountBtn');
+          var orig = btn.innerHTML;
+          var payload = {
+            currentPassword: String(document.getElementById('accCurrentPassword').value || ''),
+            newUsername: String(document.getElementById('accNewUsername').value || '').trim(),
+            newPassword: String(document.getElementById('accNewPassword').value || '')
+          };
+
+          setButtonLoading(btn, true, 'Memperbarui...');
+          callGas('updateAdminAccount', [appState.sessionToken, payload], function (res) {
+            setButtonLoading(btn, false, '', orig);
+            document.getElementById('accCurrentPassword').value = '';
+            document.getElementById('accNewPassword').value = '';
+            if (res && res.username) {
+              appState.adminUsername = res.username;
+              document.getElementById('adminUserLabel').textContent = res.username;
+            }
+            showToast('Kredensial akun Admin berhasil diperbarui.', 'success');
+          }, function (err) {
+            setButtonLoading(btn, false, '', orig);
+            showToast(err.message, 'error');
+          });
+        });
+
+        // Confirm Delete Submit
+        document.getElementById('confirmDeleteSubmitBtn').addEventListener('click', function () {
+          if (!appState.pendingDelete) {
+            return;
+          }
+          var btn = document.getElementById('confirmDeleteSubmitBtn');
+          var orig = btn.innerHTML;
+          var target = appState.pendingDelete;
+          var fnName = (target.entityType === 'paket') ? 'deletePaket' : 'deleteVideo';
+
+          setButtonLoading(btn, true, 'Menghapus...');
+          callGas(fnName, [appState.sessionToken, target.id], function () {
+            setButtonLoading(btn, false, '', orig);
+            closeConfirmDelete();
+            if (target.entityType === 'paket') {
+              appCache.adminPaketItems = appCache.adminPaketItems.filter(function (x) { return x.idPaket !== target.id; });
+              renderAdminPaketTable();
+              invalidatePublicCache('paket');
+            } else {
+              appCache.adminVideoItems = appCache.adminVideoItems.filter(function (x) { return x.idVideo !== target.id; });
+              renderAdminVideoTable();
+              invalidatePublicCache('video');
+            }
+            recalculateAdminMetricsFromCache();
+            loadAdminOverview();
+            showToast('Data berhasil dihapus.', 'success');
+          }, function (err) {
+            setButtonLoading(btn, false, '', orig);
+            showToast(err.message, 'error');
+          });
+        });
+
+        // Modal Close Handlers (Buttons, Backdrop, Escape Key)
+        document.getElementById('closePlayerModalBtn').addEventListener('click', closeVideoPlayerModal);
+        document.getElementById('closePaketModalBtn').addEventListener('click', closePaketModal);
+        document.getElementById('cancelPaketModalBtn').addEventListener('click', closePaketModal);
+        document.getElementById('closeVideoModalBtn').addEventListener('click', closeVideoModal);
+        document.getElementById('cancelVideoModalBtn').addEventListener('click', closeVideoModal);
+        document.getElementById('closeConfirmModalBtn').addEventListener('click', closeConfirmDelete);
+        document.getElementById('cancelDeleteBtn').addEventListener('click', closeConfirmDelete);
+
+        document.getElementById('videoPlayerModal').addEventListener('click', function (e) {
+          if (e.target === this) { closeVideoPlayerModal(); }
+        });
+        document.getElementById('paketFormModal').addEventListener('click', function (e) {
+          if (e.target === this) { closePaketModal(); }
+        });
+        document.getElementById('videoFormModal').addEventListener('click', function (e) {
+          if (e.target === this) { closeVideoModal(); }
+        });
+        document.getElementById('confirmDeleteModal').addEventListener('click', function (e) {
+          if (e.target === this) { closeConfirmDelete(); }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeVideoPlayerModal();
+            closePaketModal();
+            closeVideoModal();
+            closeConfirmDelete();
+          }
+        });
+      }
+
+      function handleTogglePaket(idPaket, btn) {
+        var orig = btn.innerHTML;
+        setButtonLoading(btn, true, '...');
+        callGas('togglePaketStatus', [appState.sessionToken, idPaket], function (res) {
+          setButtonLoading(btn, false, '', orig);
+          if (res && res.status) {
+            var item = findItemById(appCache.adminPaketItems, 'idPaket', idPaket);
+            if (item) {
+              item.status = res.status;
+            }
+            renderAdminPaketTable();
+            recalculateAdminMetricsFromCache();
+            invalidatePublicCache('paket');
+            loadAdminOverview();
+            showToast('Status paket diubah menjadi ' + res.status + '.', 'success');
+          }
+        }, function (err) {
+          setButtonLoading(btn, false, '', orig);
+          showToast(err.message, 'error');
+        });
+      }
+
+      function handleToggleVideo(idVideo, btn) {
+        var orig = btn.innerHTML;
+        setButtonLoading(btn, true, '...');
+        callGas('toggleVideoStatus', [appState.sessionToken, idVideo], function (res) {
+          setButtonLoading(btn, false, '', orig);
+          if (res && res.status) {
+            var item = findItemById(appCache.adminVideoItems, 'idVideo', idVideo);
+            if (item) {
+              item.status = res.status;
+            }
+            renderAdminVideoTable();
+            recalculateAdminMetricsFromCache();
+            invalidatePublicCache('video');
+            loadAdminOverview();
+            showToast('Status video diubah menjadi ' + res.status + '.', 'success');
+          }
+        }, function (err) {
+          setButtonLoading(btn, false, '', orig);
+          showToast(err.message, 'error');
+        });
+      }
+
+      // Init App
+      initEventListeners();
+      applySettingsToUi();
+      bootstrapApp();
+    })();
+  </script>
+</body>
+</html>
